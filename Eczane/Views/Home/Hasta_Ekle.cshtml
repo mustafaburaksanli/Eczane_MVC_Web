@@ -1,0 +1,70 @@
+﻿@model Eczane.Models.Hasta
+
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container-fluid px-4">
+    <h1 class="mt-4">Yeni Hasta Ekle</h1>
+    <div class="card mb-4">
+        <div class="card-header">
+            <i class="fas fa-user-plus me-1"></i>
+            Hasta Ekleme
+        </div>
+        <div class="card-body">
+            <form id="hastaForm" action="@Url.Action("Hasta_Ekle", "Home")" method="post">
+                @Html.AntiForgeryToken()
+
+                <div class="mb-3">
+                    <input type="text" name="Ad" class="form-control" id="ad" placeholder="Ad">
+                </div>
+
+                <div class="mb-3">
+                    <input type="text" name="Soyad" class="form-control" id="soyad" placeholder="Soyad">
+                </div>
+
+                <div class="mb-3">
+                    <input type="text" name="TcNo" class="form-control" id="tcNo" placeholder="TC Kimlik No" maxlength="11">
+                </div>
+
+                <div class="mb-3">
+                    <input type="text" name="Telefon" class="form-control" id="telefon" placeholder="Telefon">
+                </div>
+
+                <div class="mb-3">
+                    <textarea name="Adres" class="form-control" id="adres" placeholder="Adres" rows="3"></textarea>
+                </div>
+
+                <button type="button" class="btn btn-success" onclick="validateHastaForm()">Kaydet</button>
+                <a href="@Url.Action("Hasta_Yonetimi", "Home")" class="btn btn-secondary">İptal</a>
+            </form>
+        </div>
+    </div>
+</div>
+
+<script>
+    function validateHastaForm() {
+        const ad = document.getElementById("ad").value.trim();
+        const soyad = document.getElementById("soyad").value.trim();
+        const tcNo = document.getElementById("tcNo").value.trim();
+        const telefon = document.getElementById("telefon").value.trim();
+        const adres = document.getElementById("adres").value.trim();
+
+        if (!ad || !soyad || !tcNo || !telefon || !adres) {
+            alert("Lütfen tüm alanları doldurun.");
+            return false;
+        }
+
+        if (!/^\d{11}$/.test(tcNo)) {
+            alert("TC Kimlik No 11 haneli olmalıdır.");
+            return false;
+        }
+
+        if (telefon.length < 10) {
+            alert("Geçerli bir telefon numarası girin.");
+            return false;
+        }
+
+        document.getElementById("hastaForm").submit();
+    }
+</script>

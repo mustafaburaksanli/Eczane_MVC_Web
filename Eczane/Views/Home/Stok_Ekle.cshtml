@@ -1,0 +1,44 @@
+﻿@model List<Eczane.Models.Kategori>
+
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container-fluid px-4">
+    <h1 class="mt-4">İlaç Stok Ekle</h1>
+    <div class="card mb-4">
+        <div class="card-header">
+            <i class="fas fa-plus me-1"></i>
+            Yeni İlaç Ekle
+        </div>
+        <div class="card-body">
+            @using (Html.BeginForm("Stok_Ekle", "Home", FormMethod.Post))
+            {
+                <div class="mb-3">
+                    @Html.Label("IlacAdi", "İlaç Adı", new { @class = "form-label" })
+                    @Html.TextBox("IlacAdi", null, new { @class = "form-control", required = "required" })
+                </div>
+                <div class="mb-3">
+                    @Html.Label("KategoriID", "Kategori", new { @class = "form-label" })
+                    <select class="form-select" name="KategoriID" required>
+                        <option value="">Seçiniz...</option>
+                        @foreach (var kategori in Model)
+                        {
+                            <option value="@kategori.KategoriID">@kategori.KategoriAdi</option>
+                        }
+                    </select>
+                </div>
+                <div class="mb-3">
+                    @Html.Label("StokMiktari", "Stok Miktarı", new { @class = "form-label" })
+                    @Html.TextBox("StokMiktari", null, new { @class = "form-control", type = "number", required = "required" })
+                </div>
+                <div class="mb-3">
+                    @Html.Label("SonKullanmaTarihi", "Son Kullanma Tarihi", new { @class = "form-label" })
+                    @Html.TextBox("SonKullanmaTarihi", null, new { @class = "form-control", type = "date", required = "required" })
+                </div>
+                <button type="submit" class="btn btn-success">Kaydet</button>
+                <a href="@Url.Action("Stok_Yonetimi", "Home")" class="btn btn-secondary">İptal</a>
+            }
+        </div>
+    </div>
+</div>

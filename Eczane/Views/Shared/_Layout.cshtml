@@ -1,0 +1,182 @@
+﻿@using Eczane.Models;
+
+
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+    <meta name="description" content="Eczane Stok ve Reçete Takip Sistemi" />
+    <title>@ViewBag.Title - Eczane Stok Takip</title>
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+
+    <!-- FontAwesome -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" rel="stylesheet" />
+
+    <!-- DataTables -->
+    <link href="https://cdn.jsdelivr.net/npm/simple-datatables@7.1.2/dist/style.min.css" rel="stylesheet" />
+
+    <!-- Özel CSS Dosyan -->
+    <link href="@Url.Content("~/css/styles.css")" rel="stylesheet" />
+
+    <style>
+        html, body {
+            height: 100%;
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+        }
+
+        #layoutSidenav_content {
+            flex: 1;
+        }
+
+        .hero {
+            background: #007bff;
+            color: white;
+            text-align: center;
+            padding: 50px 20px;
+        }
+
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero p {
+                font-size: 1.2rem;
+            }
+
+        .features {
+            display: flex;
+            justify-content: space-around;
+            padding: 40px;
+            background: #f8f9fa;
+        }
+
+        .feature-box {
+            text-align: center;
+            width: 30%;
+            padding: 20px;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        footer {
+            background: #343a40;
+            color: white;
+            text-align: center;
+            padding: 15px 0;
+            width: 100%;
+        }
+
+            footer a {
+                color: #f8f9fa;
+                text-decoration: none;
+                margin: 0 10px;
+            }
+
+                footer a:hover {
+                    text-decoration: underline;
+                }
+    </style>
+</head>
+<body class="sb-nav-fixed">
+    <!-- Navbar -->
+    <!-- Navbar -->
+    <nav class="sb-topnav navbar navbar-expand navbar-dark bg-dark">
+        <a class="navbar-brand ps-3" href="@Url.Action("Index", "Home")">
+            <span style="font-size: 1.5rem; font-weight: bold; color: #00d9ff; font-family: 'Poppins', sans-serif;">
+                Emir Aydın
+            </span>
+        </a>
+    </nav>
+
+
+
+    <div id="layoutSidenav">
+        <!-- Sidebar -->
+        @if (User.IsInRole("Admin"))
+        {
+            <div id="layoutSidenav_nav">
+                <nav class="sb-sidenav accordion sb-sidenav-dark" id="sidenavAccordion">
+                    <div class="sb-sidenav-menu">
+                        <div class="nav">
+                            <a class="nav-link active" href="@Url.Action("Index", "Home")">
+                                <div class="sb-nav-link-icon"><i class="fas fa-home"></i></div>
+                                Anasayfa
+                            </a>
+                            <a class="nav-link" href="@Url.Action("Stok_Yonetimi", "Home")">
+                                <div class="sb-nav-link-icon"><i class="fas fa-pills"></i></div>
+                                Stok Yönetimi
+                            </a>
+                            <a class="nav-link" href="@Url.Action("Hasta_Yonetimi", "Home")">
+                                <div class="sb-nav-link-icon"><i class="fas fa-users"></i></div>
+                                Hasta Yönetimi
+                            </a>
+                            <a class="nav-link" href="@Url.Action("Recete_Takip", "Home")">
+                                <div class="sb-nav-link-icon"><i class="fas fa-receipt"></i></div>
+                                Reçete Takibi
+                            </a>
+                            <a class="nav-link" href="@Url.Action("Cikis", "Home")">
+                                <div class="sb-nav-link-icon"><i class="fas fa-cogs"></i></div>
+                                Çıkış
+                            </a>
+                        </div>
+                    </div>
+                </nav>
+            </div>
+        }
+        else if(User.IsInRole("Eczaci"))
+        {
+        <div id="layoutSidenav_nav">
+            <nav class="sb-sidenav accordion sb-sidenav-dark" id="sidenavAccordion">
+                <div class="sb-sidenav-menu">
+                    <div class="nav">
+                        <a class="nav-link active" href="@Url.Action("Index", "Home")">
+                            <div class="sb-nav-link-icon"><i class="fas fa-home"></i></div>
+                            Anasayfa
+                        </a>
+                        <a class="nav-link" href="@Url.Action("Stok_Yonetimi", "Home")">
+                            <div class="sb-nav-link-icon"><i class="fas fa-pills"></i></div>
+                            Stok Yönetimi
+                        </a>
+
+                        <a class="nav-link" href="@Url.Action("Recete_Takip", "Home")">
+                            <div class="sb-nav-link-icon"><i class="fas fa-receipt"></i></div>
+                            Reçete Takibi
+                        </a>
+                        <a class="nav-link" href="@Url.Action("Cikis", "Home")">
+                            <div class="sb-nav-link-icon"><i class="fas fa-cogs"></i></div>
+                            Çıkış
+                        </a>
+                    </div>
+                </div>
+            </nav>
+        </div>
+        }
+
+
+        <!-- Ana İçerik -->
+        <div id="layoutSidenav_content">
+            <main class="container mt-4">
+                @RenderBody()
+            </main>
+
+            <!-- Footer -->
+            <footer>
+                <div>© 2025 Eczane Stok Takip Sistemi | <a href="#">Gizlilik Politikası</a> | <a href="#">Şartlar & Koşullar</a></div>
+            </footer>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Özel JS Dosyan -->
+    <script src="@Url.Content("~/js/scripts.js")"></script>
+</body>
+</html>

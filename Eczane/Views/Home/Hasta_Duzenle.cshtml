@@ -1,0 +1,50 @@
+﻿@model Eczane.Models.Hasta
+
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container-fluid px-4">
+    <h1 class="mt-4">Hasta Düzenle</h1>
+    <div class="card mb-4">
+        <div class="card-header">
+            <i class="fas fa-user-edit me-1"></i>
+            Hasta Bilgilerini Güncelle
+        </div>
+        <div class="card-body">
+            @using (Html.BeginForm("Hasta_Duzenle", "Home", FormMethod.Post))
+            {
+                @Html.AntiForgeryToken()
+                @Html.HiddenFor(m => m.HastaID)
+
+                <div class="mb-3">
+                    @Html.LabelFor(m => m.Ad)
+                    @Html.TextBoxFor(m => m.Ad, new { @class = "form-control", placeholder = "Ad" })
+                </div>
+
+                <div class="mb-3">
+                    @Html.LabelFor(m => m.Soyad)
+                    @Html.TextBoxFor(m => m.Soyad, new { @class = "form-control", placeholder = "Soyad" })
+                </div>
+
+                <div class="mb-3">
+                    @Html.LabelFor(m => m.TcNo)
+                    @Html.TextBoxFor(m => m.TcNo, new { @class = "form-control", placeholder = "TC Kimlik No", maxlength = 11 })
+                </div>
+
+                <div class="mb-3">
+                    @Html.LabelFor(m => m.Telefon)
+                    @Html.TextBoxFor(m => m.Telefon, new { @class = "form-control", placeholder = "Telefon" })
+                </div>
+
+                <div class="mb-3">
+                    @Html.LabelFor(m => m.Adres)
+                    @Html.TextAreaFor(m => m.Adres, new { @class = "form-control", placeholder = "Adres", rows = 3 })
+                </div>
+
+                <button type="submit" class="btn btn-success">Güncelle</button>
+                <a href="@Url.Action("Hasta_Yonetimi", "Home")" class="btn btn-secondary">İptal</a>
+            }
+        </div>
+    </div>
+</div>

@@ -1,0 +1,53 @@
+﻿@model Eczane.Models.Recete
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container-fluid px-4">
+    <h1 class="mt-4">Yeni Reçete Ekle</h1>
+    <div class="card mb-4">
+        <div class="card-header">
+            <i class="fas fa-file-medical me-1"></i>
+            Reçete Bilgileri
+        </div>
+        <div class="card-body">
+            @using (Html.BeginForm("Recete_Ekle", "Home", FormMethod.Post))
+            {
+                @Html.AntiForgeryToken()
+
+                <!-- Hasta seçimi -->
+                <div class="mb-3">
+                    @Html.LabelFor(m => m.HastaID, "Hasta Seçin", new { @class = "form-label" })
+                    @Html.DropDownListFor(m => m.HastaID, (IEnumerable<SelectListItem>)ViewBag.Hastalar, "Hasta seçin", new { @class = "form-control", required = "required" })
+                </div>
+
+                <!-- Doktor adı (input olarak) -->
+                <div class="mb-3">
+                    <label for="DoktorAd" class="form-label">Doktor Adı</label>
+                    <input type="text" name="DoktorAdi" class="form-control" placeholder="Doktor Adı" required />
+                </div>
+
+                <!-- Tarih (input olarak) -->
+                <div class="mb-3">
+                    <label for="Tarih" class="form-label">Reçete Tarihi</label>
+                    <input type="date" name="Tarih" class="form-control" required />
+                </div>
+
+                <!-- İlaç seçimi -->
+                <div class="mb-3">
+                    @Html.Label("İlaç", new { @class = "form-label" })
+                    @Html.DropDownList("IlacID", (SelectList)ViewBag.Ilaclar, "İlaç seçin", new { @class = "form-control", required = "required" })
+                </div>
+
+                <!-- Miktar -->
+                <div class="mb-3">
+                    @Html.Label("Miktar", new { @class = "form-label" })
+                    <input type="number" name="Miktar" class="form-control" min="1" required />
+                </div>
+
+                <button type="submit" class="btn btn-success">Kaydet</button>
+                <a href="@Url.Action("Recete_Takip", "Home")" class="btn btn-secondary">İptal</a>
+            }
+        </div>
+    </div>
+</div>

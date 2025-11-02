@@ -1,0 +1,65 @@
+﻿@model List<Eczane.Models.Ilac>
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container-fluid px-4">
+    <h1 class="mt-4">İlaç Stok Yönetimi</h1>
+    <div class="card mb-4">
+        <div class="card-header d-flex justify-content-between align-items-center">
+            <div>
+                <i class="fas fa-pills me-1"></i>
+                İlaç Listesi
+            </div>
+            <div class="d-flex justify-content-end">
+                <input type="text" id="searchInput" class="form-control w-75 me-2" placeholder="İlaç ara...">
+            </div>
+        </div>
+        <div class="card-body">
+            <a href="@Url.Action("Stok_Ekle", "Home")" class="btn btn-primary mb-3">İlaç Ekle</a>
+            <table id="datatablesSimple" class="table table-bordered">
+                <thead>
+                    <tr>
+                        <th>İlaç Adı</th>
+                        <th>Kategori</th>
+                        <th>Stok Miktarı</th>
+                        <th>Son Kullanma Tarihi</th>
+                        <th>İşlemler</th>
+                    </tr>
+                </thead>
+                <tbody id="stockTable">
+                    @foreach (var ilac in Model)
+                    {
+                        <tr>
+                            <td>@ilac.IlacAdi</td>
+                            <td>@ilac.Kategori.KategoriAdi</td>
+                            <td>@ilac.StokMiktari</td>
+                            <td>@ilac.SonKullanmaTarihi.ToString("MM/yyyy")</td>
+                            <td>
+                                <a href="@Url.Action("Stok_Duzenle", "Home", new { id = ilac.IlacID })" class="btn btn-warning btn-sm">
+                                    <i class="fas fa-edit"></i> Düzenle
+                                </a>
+                                <a href="@Url.Action("Ilac_Sil", "Home", new { id = ilac.IlacID })" class="btn btn-danger btn-sm" onclick="return confirm('Bu ilacı silmek istiyor musunuz?');">Sil</a>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<script>
+    function filterTable() {
+        var searchValue = document.getElementById("searchInput").value.toLowerCase();
+        var rows = document.querySelectorAll("#stockTable tr");
+
+        rows.forEach(function (row) {
+            var text = row.textContent.toLowerCase();
+            row.style.display = text.includes(searchValue) ? "" : "none";
+        });
+    }
+
+    document.getElementById("searchInput").addEventListener("keyup", filterTable);
+    document.getElementById("searchButton").addEventListener("click", filterTable);
+</script>

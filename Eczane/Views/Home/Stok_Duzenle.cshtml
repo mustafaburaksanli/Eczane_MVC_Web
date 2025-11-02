@@ -1,0 +1,45 @@
+﻿@model Eczane.Models.Ilac
+
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container-fluid px-4">
+    <h1 class="mt-4">İlaç Stok Düzenle</h1>
+    <div class="card mb-4">
+        <div class="card-header">
+            <i class="fas fa-edit me-1"></i>
+            Stok Güncelleme
+        </div>
+        <div class="card-body">
+            @using (Html.BeginForm("Stok_Duzenle", "Home", FormMethod.Post))
+            {
+                @Html.AntiForgeryToken()
+                @Html.HiddenFor(m => m.IlacID)
+
+                <div class="mb-3">
+                    @Html.LabelFor(m => m.IlacAdi, "İlaç Adı", new { @class = "form-label" })
+                    @Html.TextBoxFor(m => m.IlacAdi, new { @class = "form-control", required = "required" })
+                </div>
+
+                <div class="mb-3">
+                    @Html.LabelFor(m => m.KategoriID, "Kategori", new { @class = "form-label" })
+                    @Html.DropDownListFor(m => m.KategoriID, new SelectList(ViewBag.Kategoriler, "KategoriID", "KategoriAdi", Model.KategoriID), "Seçiniz...", new { @class = "form-select", required = "required" })
+                </div>
+
+                <div class="mb-3">
+                    @Html.LabelFor(m => m.StokMiktari, "Stok Miktarı", new { @class = "form-label" })
+                    @Html.TextBoxFor(m => m.StokMiktari, new { @class = "form-control", type = "number", required = "required" })
+                </div>
+
+                <div class="mb-3">
+                    @Html.LabelFor(m => m.SonKullanmaTarihi, "Son Kullanma Tarihi", new { @class = "form-label" })
+                    @Html.TextBoxFor(m => m.SonKullanmaTarihi, "{0:yyyy-MM-dd}", new { @class = "form-control", type = "date", required = "required" })
+                </div>
+
+                <button type="submit" class="btn btn-warning">Güncelle</button>
+                <a href="@Url.Action("Stok_Yonetimi", "Home")" class="btn btn-secondary">İptal</a>
+            }
+        </div>
+    </div>
+</div>
